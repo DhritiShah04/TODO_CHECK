@@ -15,15 +15,17 @@ def hash_task(task):
 
 
 def run_backup_command(path):
-    """Intentionally risky command building for Semgrep demo."""
-    command = f"echo Backing up {path}"
-    return subprocess.getoutput(command)
+    result = subprocess.run(["echo", "Backing up", path], capture_output=True, text=True)
+    return result.stdout
 
 
-def calculate(a,b,op):
-    """Intentionally unsafe eval for Semgrep demo."""
-    return eval(f"{a}{op}{b}")
+import operator
 
+def calculate(a, b, op):
+    ops = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.truediv}
+    if op not in ops:
+        raise ValueError(f"Unsupported operator: {op}")
+    return ops[op](a, b)
 
 def badFunctionName(x,y):
     """Intentionally poor naming/style for pylint demo."""
